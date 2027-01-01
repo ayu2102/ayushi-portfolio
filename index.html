@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayushi – Product Designer</title>
+<meta name="description" content="Ayushi is a product designer focused on complex systems, enterprise products and clear product thinking.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ayushi-portfolio-bay.vercel.app/">
+<meta property="og:title" content="Ayushi – Product Designer"><meta property="og:description" content="I make complex products easy to use. Sole designer on WordSynk at The Bigword.">
+<meta property="og:image" content="https://ayushi-portfolio-bay.vercel.app/assets/hero-portrait.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+.mbtn{display:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin-left:auto}
+.mbtn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s}
+.mbtn[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.mbtn[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mmenu{position:absolute;top:calc(100% + 8px);left:0;right:0;padding:10px;display:grid;gap:4px;background:#fff;border:2px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--lime)}
+.mmenu[hidden]{display:none}
+.mmenu a{display:flex;align-items:center;min-height:50px;padding:0 18px;border-radius:18px;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.mmenu a:hover,.mmenu a:focus-visible{background:var(--lime)}
+@media(max-width:820px){nav.top .links{display:none}.mbtn{display:flex}}
+@media(min-width:821px){.mmenu{display:none!important}}
+</style>
+<style>
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+.glance div{padding:14px 16px;border-radius:20px;border:2px solid var(--ink);background:#fff}
+.glance span{display:block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--pink);font-weight:700}
+.glance strong{display:block;margin-top:2px;color:var(--ink);line-height:1.25}
+.fig{margin:22px 0;padding:14px;border:2px solid var(--ink);border-radius:26px;background:#fff;box-shadow:6px 6px 0 var(--lilac)}
+.fig-img{position:relative}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;line-height:0}
+.zoom img{display:block;width:100%;height:auto;border-radius:16px;border:1.5px solid rgba(20,17,15,.14)}
+.fig figcaption{margin-top:10px;font-size:15px;line-height:1.45;color:var(--mute);max-width:none}
+.fig figcaption b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;font-size:12px;margin-right:3px}
+.ftag{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.ftag.before{background:#FFE0EC}.ftag.after{background:var(--lime)}.ftag.alt{background:var(--lilac)}
+.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 0}
+.fig-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.fig-pair .fig,.fig-3 .fig{margin:0;padding:12px;box-shadow:4px 4px 0 var(--lilac)}
+.fig-3 .zoom img{aspect-ratio:4/3;object-fit:cover;object-position:left top}
+.fig-pair .zoom img{aspect-ratio:4/3;object-fit:cover;object-position:left top}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:15px;line-height:1;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 2px var(--ink);pointer-events:none}
+.redact{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.sub{font-size:22px;letter-spacing:-.02em;margin:30px 0 4px}
+.ps{margin:18px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:24px;background:var(--lime);font-size:clamp(21px,3vw,28px);font-weight:800;line-height:1.2;color:var(--ink);letter-spacing:-.02em}
+.ps .mono{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.six p{margin:8px 0 0;font-size:15px;color:var(--body)}
+.fbwrap{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;margin:16px 0}
+.fbq{margin:0;padding:22px;border:2px solid var(--ink);border-radius:24px;background:var(--lilac)}
+.fbq .mk{display:block;font-size:clamp(22px,3vw,28px);line-height:1.25;color:var(--blue)}
+.fbq small{display:block;margin-top:10px;color:var(--mute)}
+.fig.small{margin:0}
+@media(min-width:1100px){.fig.wide{margin-left:-70px;margin-right:-70px}}
+@media(max-width:820px){.glance{grid-template-columns:1fr 1fr}.fig-pair,.fig-3,.fbwrap{grid-template-columns:1fr}.fig{padding:10px}.pin{width:26px;height:26px;font-size:13px}.fig-pair .zoom img,.fig-3 .zoom img{aspect-ratio:auto}}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(20,17,15,.88);overflow:auto;padding:56px 12px 24px}
+.lb[hidden]{display:none}
+.lb img{display:block;margin:0 auto;width:min(96vw,1700px);max-width:none;height:auto;border-radius:12px;background:#fff}
+.lb-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:14px;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--lime);font-size:26px;line-height:1;cursor:pointer;color:var(--ink);z-index:2}
+@media(max-width:820px){.lb img{width:1100px}}
+
+.lede{font-size:19px;color:var(--ink)}
+.dg4{grid-template-columns:repeat(2,1fr)!important}
+.fig-pair{align-items:start}.fig-pair .zoom img{aspect-ratio:auto}
+.glance{grid-template-columns:repeat(3,1fr)}
+.journey{list-style:none;margin:22px 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;counter-reset:j}
+.journey li{position:relative;padding:22px 18px 16px;border:2px solid var(--ink);border-radius:22px;background:#fff;counter-increment:j}
+.journey li::before{content:counter(j);position:absolute;top:-14px;left:16px;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.journey li:nth-child(2n){background:var(--lilac)}.journey li:nth-child(3n){background:#FFF1F6}
+.journey h4{margin:0 0 4px;font-size:20px;color:var(--ink)}
+.journey p{margin:0 0 10px;font-size:15.5px}
+.journey .tp{display:block;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.journey .st{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--lime);border:1.5px solid var(--ink);font-style:normal;font-size:12px;font-weight:700;color:var(--ink)}
+.ia{display:grid;gap:14px;margin:16px 0}
+.ia-row{padding:16px;border:2px solid var(--ink);border-radius:24px;background:#fff}
+.ia-row.after{background:#F4FFD6}
+.ia-flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.ia-node{flex:1;min-width:150px;padding:12px 14px;border-radius:16px;border:1.5px dashed rgba(20,17,15,.45);background:#FFE9F1;font-weight:700;color:var(--ink)}
+.ia-arrow{align-self:center;font-weight:800;color:var(--pink)}
+.ia-page{display:grid;gap:10px}
+.ia-head{padding:12px 14px;border-radius:14px;background:var(--lilac);font-weight:800;color:var(--ink)}
+.ia-ladder{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ia-ladder span{padding:8px 12px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:700;color:var(--ink)}
+.ia-ladder i{font-style:normal;color:var(--pink);font-weight:800}
+.ia-cols{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.ia-cols div{padding:10px 12px;border-radius:12px;border:1.5px solid rgba(20,17,15,.3);background:#fff;font-weight:600;color:var(--ink)}
+@media(max-width:820px){.glance{grid-template-columns:1fr}.journey{grid-template-columns:1fr}.dg4{grid-template-columns:1fr!important}.ia-cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script>try{if(sessionStorage.getItem("ld")||(location.hash&&location.hash!=="#top"))document.documentElement.classList.add("nold")}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
+<div id="ld" role="status" aria-label="Loading"><svg class="ls" id="ls" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="hw" class="mk"></div><button id="sk" class="btn sm" type="button">Skip</button></div>
+<nav class="top" aria-label="Main">
+<a class="logo" href="#top" aria-label="Ayushi, back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 8 8 2.5-8 2.5-2.6 8-2.6-8-8-2.5 8-2.5z" fill="#fff" stroke="#14110F" stroke-width="1.6" stroke-linejoin="round"/></svg>Ayushi<svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M12 1.5l2.6 8 8 2.5-8 2.5-2.6 8-2.6-8-8-2.5 8-2.5z" fill="#C8165B"/></svg></a>
+<div class="links"><a href="#work">Work</a><a href="#rethink">Rethink</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div>
+<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span><span></span></button>
+<div class="mmenu" id="mmenu" hidden><a href="#work">Work</a><a href="#rethink">Rethink</a><a href="#teardowns">Teardowns</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<a target="_blank" rel="noopener noreferrer" class="btn sm" style="background:var(--ink);color:#fff" href="assets/Ayushi-Resume.pdf">Resume</a>
+</nav>
+<div id="home">
+<header class="hero" id="top"><div class="blob" id="glow" aria-hidden="true"></div>
+<div class="stk s1" aria-hidden="true"><b>Day job</b>Enterprise SaaS</div><div class="stk s2" aria-hidden="true"><b>My habit</b>Design systems</div><div class="stk s3" aria-hidden="true"><b>Not optional</b>Accessibility</div><div class="stk s4" aria-hidden="true"><b>On the side</b>0-to-1 products</div>
+<div class="hin"><span class="chip"><span class="dot"></span>Open to product design roles. Hybrid or remote.</span>
+<h1>Hi, I’m Ayushi. I make complex products <span class="scrib">easy to use.</span></h1>
+<p class="sub">Product designer with 3.5 years in enterprise software. Today I’m the sole designer on WordSynk at The Bigword, a platform used by clients, linguists and ops teams.</p>
+<div class="btns"><a class="btn p" href="#work">See my work</a><a target="_blank" rel="noopener noreferrer" class="btn" href="assets/Ayushi-Resume.pdf">Get my resume</a></div></div></header>
+<main id="main" class="wrap">
+<section id="work"><div class="eyebrow">✦ Selected work</div><h2>Things I’ve shipped</h2>
+<p class="lead">Different industries. Similar challenge. Turning complexity into products people can actually understand.</p>
+<article class="proj"><div class="pl c1"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 8 8 2.5-8 2.5-2.6 8-2.6-8-8-2.5 8-2.5z" fill="#C8FF3D" stroke="#14110F" stroke-width="1.2"/></svg><div class="num" aria-hidden="true">01</div>
+<div class="mini" aria-hidden="true"><div class="mr"><i style="background:#12874A"></i>Client portal<em>Live</em></div><div class="mr"><i style="background:var(--blue)"></i>Customer portal<em class="l">Focus</em></div><div class="mr"><i style="background:#bbb"></i>More platform areas<em class="d">Next</em></div></div>
+<div class="tg"><span>Enterprise SaaS</span><span>2025 – now</span><span>Sole designer</span></div></div>
+<div class="pr"><div class="ph"><h3>WordSynk</h3><span class="mono">2025 — Present</span></div>
+<div class="row"><span class="mono">Challenge</span><p>Modernizing a legacy enterprise platform serving governments, global businesses, and thousands of linguists <b>without disrupting critical daily operations.</b></p></div>
+<div class="row"><span class="mono">Contribution</span><p><b>Sole designer</b> across discovery, workflow redesign, accessibility improvements, and design system evolution for multiple user groups.</p></div>
+<div class="row"><span class="mono">Outcome</span><p><span class="hl">The client portal is live</span>, and the customer portal is the current focus of the ongoing platform modernization.</p></div>
+<div class="pf"><span class="mono">Screens under NDA</span><a class="btn" href="#wordsynk">Read the full case study →</a></div></div></article>
+<article class="proj"><div class="pl c2"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 8 8 2.5-8 2.5-2.6 8-2.6-8-8-2.5 8-2.5z" fill="#14110F"/></svg><div class="num" aria-hidden="true">02</div>
+<div class="mini" aria-hidden="true"><div class="mr"><i style="background:var(--pink)"></i>Scholarships<em>Search</em></div><div class="mr"><i style="background:var(--blue)"></i>Education loans<em class="l">Explore</em></div><div class="mr"><i style="background:#12874A"></i>Admin portal<em class="d">Manage</em></div></div>
+<div class="tg"><span>Edtech</span><span>2024</span><span>Delivered</span></div></div>
+<div class="pr"><div class="ph"><h3>Path2Study</h3><span class="mono">2024</span></div>
+<div class="row"><span class="mono">Challenge</span><p>Students planning to study in the USA struggled to find trustworthy <b>scholarship and education loan information</b> across fragmented sources.</p></div>
+<div class="row"><span class="mono">Contribution</span><p>Led <b>end-to-end product design</b> across the student-facing website, profile flows, scholarship discovery, and the internal admin portal.</p></div>
+<div class="row"><span class="mono">Outcome</span><p><span class="hl">One product</span> now covers scholarship search, loan exploration, applications, and platform management.</p></div>
+<div class="pf"><span class="mono">UI/UX Designer</span><a class="btn" href="#path2study">Read the full case study →</a></div></div></article>
+<article class="proj"><div class="pl c3"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 8 8 2.5-8 2.5-2.6 8-2.6-8-8-2.5 8-2.5z" fill="#C8FF3D" stroke="#14110F" stroke-width="1.2"/></svg><div class="num" aria-hidden="true">03</div>
+<div class="mini" aria-hidden="true"><div class="mr"><i style="background:#12874A"></i>Identity<em>✓</em></div><div class="mr"><i style="background:#12874A"></i>Education + employment<em>✓</em></div><div class="mr"><i style="background:var(--blue)"></i>Location + consent<em class="l">✓</em></div></div>
+<div class="tg"><span>Mobile + web</span><span>2022</span><span>Completed</span></div></div>
+<div class="pr"><div class="ph"><h3>FactSeal</h3><span class="mono">2022</span></div>
+<div class="row"><span class="mono">Challenge</span><p>The app only verified a candidate’s <b>current location</b>, leaving the rest of background screening fragmented.</p></div>
+<div class="row"><span class="mono">Contribution</span><p>Redesigned the <b>mobile app, internal web portal, verification flows</b>, logo, and app store assets into one connected experience.</p></div>
+<div class="row"><span class="mono">Outcome</span><p><span class="hl">A complete verification platform:</span> identity, education, employment, references, documents, consent, and location checks.</p></div>
+<div class="pf"><span class="mono">Associate UI/UX Designer</span><a class="btn" href="#factseal">Read the full case study →</a></div></div></article>
+</section>
+<section id="personal" style="padding-top:20px"><div class="rt"><div><div class="eyebrow">✦ Personal project · my own idea</div><h2>Rethink.</h2><p class="mk" style="color:var(--blue);font-size:22px;margin:0 0 12px">my own idea, designed end to end</p>
+<p>Attention management, not task management. Rethink takes everything competing for your attention and works out what each thing really is: an action, a reminder, a goal, or an open question. Then it helps you choose what deserves your focus. I picked the problem, checked it against the market, and designed it myself. It’s a concept, not a launched product.</p>
+<div class="btns" style="justify-content:flex-start;margin-top:8px"><a class="btn p" href="https://wem5dn-owq4othgh-arcadawebapps2.vercel.app" target="_blank" rel="noopener noreferrer">Try Rethink ↗</a><a class="btn" href="#rethink">Read more about Rethink</a></div></div>
+<div class="bw" aria-hidden="true"><span class="mono" style="color:var(--pink);font-weight:700">✦ From the site</span><h3 style="margin-top:8px;font-size:24px">You don’t have four tasks.</h3><p style="margin:8px 0 12px;color:var(--ink)">You have an action, a reminder, a goal, and an open question.</p><div class="tg"><span>Action</span><span>Reminder</span><span>Goal</span><span>Open question</span></div></div></div></section>
+<section id="teardowns" style="padding-top:20px"><div class="eyebrow">✦ Teardowns</div><h2>How I think about products</h2><p class="lead">A small collection of product observations where I study familiar interfaces, identify hidden friction, and propose focused improvements.</p><div class="g3"><div class="cd c1"><h3>Windows 11</h3><p>Familiar systems can still create friction when old patterns and newer behaviours sit side by side.</p><a class="more" href="#teardown-windows11">Read the teardown →</a></div><div class="cd c2"><h3>IRCTC</h3><p>A high-pressure booking experience where people need context, reassurance, and clearer journey states.</p><a class="more" href="#teardown-irctc">Read the teardown →</a></div><div class="cd c3"><h3>Google Pay</h3><p>Fast payments still need visible feedback, clear confirmation, and moments that build trust.</p><a class="more" href="#teardown-gpay">Read the teardown →</a></div></div></section><section id="care"><div class="eyebrow">✦ Approach</div><h2>What I care about</h2><p class="lead" style="margin-bottom:12px">I believe good products don’t ask users to think harder — they remove unnecessary thinking altogether.</p><p class="lead">Whether I’m designing enterprise software, internal tools, or customer-facing products, I’m interested in reducing complexity before adding functionality. Every decision begins with understanding how people think, what slows them down, and how the experience can become more intuitive without becoming simplistic.</p><div class="g4"><div class="cd k1"><span class="nm">01</span><h3>Systems Thinking</h3><p>Every interface belongs to a larger ecosystem. I look at relationships between screens, workflows, states, and people before refining visuals.</p></div><div class="cd k2"><span class="nm">02</span><h3>Accessibility</h3><p>Accessible design is not a compliance layer. It improves clarity, hierarchy, usability, and trust for everyone.</p></div><div class="cd k3"><span class="nm">03</span><h3>Clarity</h3><p>The best products feel obvious. Behind that simplicity is structure, prioritization, and careful removal of unnecessary decisions.</p></div><div class="cd k4"><span class="nm">04</span><h3>Decision Clarity</h3><p>Every unnecessary decision creates friction. I design to reduce choices, surface what matters, and help people move forward with confidence.</p></div></div></section><section id="principles" style="padding-top:20px"><div class="eyebrow">✦ Design principles</div><h2>Principles I don’t compromise on</h2><p class="lead">The rules I return to when complexity, constraints, and competing priorities demand a clearer decision.</p><div class="g2"><div class="cd p0"><h3>Don’t Break What Already Works.</h3><p>Existing behavior carries trust. Improve carefully before replacing familiar patterns.</p></div><div class="cd p1"><h3>Reduce Cognitive Load.</h3><p>Users should spend energy on their goal, not on understanding the interface.</p></div><div class="cd p0"><h3>Build Systems, Not Screens.</h3><p>A good screen solves one moment. A good system keeps the product coherent as it grows.</p></div><div class="cd p1"><h3>Reduce, Then Refine.</h3><p>Remove unnecessary complexity before polishing the details that remain.</p></div></div></section><section id="about"><div class="abt"><img src="assets/ayushi-portrait.png" alt="Portrait of Ayushi" loading="lazy"><div><div class="eyebrow">✦ About</div><h2>The hours that don’t belong to work.</h2><p>Outside of product design, I spend a lot of time observing people, writing fragments of thought, and noticing the small details that make experiences stay with us.</p><p>I’m fascinated by the psychology of decision-making—the invisible cues that make people hesitate, commit, trust, or turn away.</p><p>Design is one way I make sense of complexity. Writing is another.</p><div class="btns" style="justify-content:flex-start"><a target="_blank" rel="noopener noreferrer" class="btn" href="assets/Ayushi-Resume.pdf">Download resume ↗</a><a class="btn" href="#writing">Explore writing ↗</a></div></div></div></section>
+<section id="contact" style="padding-top:0"><div class="contact"><span class="mk">let’s talk</span><h2>I’m just a message away. Come say hi.</h2><p>Questions, ideas, opportunities. My inbox handles all three. Based in Delhi, open to hybrid or remote.</p><div class="btns"><a class="btn p" href="mailto:ayushiiatwork@gmail.com">ayushiiatwork@gmail.com</a><a target="_blank" rel="noopener noreferrer" class="btn" href="https://www.linkedin.com/in/ayushiiatwork/">LinkedIn</a><a class="btn" href="#writing">Writing</a></div></div></section>
+</main></div>
+<main id="views" class="wrap narrow vw" hidden>
+<article class="view" id="v-wordsynk" hidden>
+    <header class="article-hero case-hero">
+      <a class="back-link" href="#work">&larr; Back to Workspaces</a>
+      <div class="case-title-block">
+        <div class="band c1"><span class="mono">Workspace &middot; 01 &middot; Current</span><h1 tabindex="-1">WordSynk</h1><p>Enterprise Language Operations Platform</p><div class="bn" aria-hidden="true">01</div></div></div>
+      <dl class="case-meta" aria-label="Project metadata">
+        <div>
+          <dt>Role</dt>
+          <dd>Product Designer</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>2025 &mdash; Present</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Enterprise SaaS / Web Platform</dd>
+        </div>
+        <div class="is-progress">
+          <dt>Status</dt>
+          <dd>In Progress</dd>
+        </div>
+      </dl>
+      <p class="case-intro">Modernizing an enterprise language services platform that supports translation, transcription, and interpreting workflows across governments, enterprise organizations, professional linguists, and internal operations teams.</p>
+    </header>
+
+    <article class="article-body case-study"><div class="glance" role="list" aria-label="At a glance"><div role="listitem"><span>Scope</span><strong>Audit to engineering handoff</strong></div><div role="listitem"><span>Teams</span><strong>Across 3 Scrum teams</strong></div><div role="listitem"><span>Redesigned</span><strong>Booking page, booking creation, dashboard, calendar</strong></div></div><div class="fig-pair"><figure class="fig hp"><span class="ftag before">Before · legacy portal</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log."><img src="assets/wordsynk/legacy-booking-details.webp" alt="Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log." width="1700" height="787" loading="lazy"></button></div><figcaption>One booking, split across tabs.</figcaption></figure><figure class="fig hp"><span class="ftag after">After · WordSynk 3.0</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Redesigned booking page: summary header, master, group and appointment cards, booking overview and interpreter details."><img src="assets/wordsynk/built-booking-top.webp" alt="Redesigned booking page: summary header, master, group and appointment cards, booking overview and interpreter details." width="1700" height="826" loading="lazy"></button></div><figcaption>The same kind of page, rebuilt as one.</figcaption></figure></div><p class="redact">People’s names and contact details are covered. Tap or click any image to enlarge it.</p><section><p class="case-label">01</p><h2>The context</h2><p class="lede">WordSynk is a platform for language services. Clients use it to book interpreting, translation and transcription. Linguists and the internal operations team use it to deliver that work. The booking is where it all starts.</p><h3 class="sub">The Product</h3><p>WordSynk powers language services for governments, enterprise organizations, and thousands of professional linguists worldwide.</p><div class="chip-grid" aria-label="Who it serves"><span>Governments</span><span>Enterprise organizations</span><span>Thousands of linguists</span></div><ol class="process-flow"><li><span>Covers</span>Translation, transcription, interpreting</li><li><span>Starts with</span>Customer bookings</li><li><span>Then</span>Assignment management</li><li><span>And</span>Operational coordination</li></ol><p>Its users range from public-sector organizations placing urgent interpreter requests to linguists accepting work on the move, making reliability and clarity essential to every workflow.</p>
+        <h3 class="sub">Understanding the Ecosystem</h3>
+        <p>The biggest design challenge was not aesthetics. It was designing a platform that could serve three distinct user groups without creating confusion between them.</p>
+        <div class="decision-grid">
+          <article>
+            <h3>Enterprise Clients</h3>
+            <p>Organizations booking interpreting, translation, or transcription services. They need clarity, confidence, and speed, often while making requests under time pressure.</p>
+          </article>
+          <article>
+            <h3>Professional Linguists</h3>
+            <p>Interpreters and translators accepting, managing, and completing assignments. They need a clear, fast, mobile-friendly experience to review and act on work.</p>
+          </article>
+          <article>
+            <h3>Internal Operations Team</h3>
+            <p>Bigword's internal staff managing bookings, assignments, and delivery behind the scenes. They need dense operational information without unnecessary friction.</p>
+          </article>
+        </div>
+      <h3 class="sub">What the booking process enables</h3><p>A booking is how a client asks for language support. Once it exists, it moves into assignment management and operational coordination. So a clear, dependable booking sets up everything that follows.</p></section><section><p class="case-label">02</p><h2>The problem</h2><p class="lede">The booking journey was fragmented. The legacy portal was a six-tab experience, with related information spread across separate views.</p>
+        <h3 class="sub">The Challenge</h3>
+        <p>The platform had evolved over many years without a unified design direction.</p>
+        <p>While operationally successful, increasing feature complexity created friction across navigation, accessibility, and consistency, especially for users working under time pressure.</p>
+        <div class="decision-grid">
+          <article>
+            <h3>Accessibility</h3>
+            <p>Critical workflows required clearer navigation and more accessible interaction patterns.</p>
+          </article>
+          <article>
+            <h3>Visual Consistency</h3>
+            <p>Patterns had evolved independently across products, creating inconsistent experiences across portals.</p>
+          </article>
+          <article>
+            <h3>Multiple User Groups</h3>
+            <p>Customers, linguists, and internal operations teams approached the platform with different goals, mental models, and levels of urgency.</p>
+          </article>
+        </div>
+      <h3 class="sub">The original interface</h3><figure class="fig wide "><span class="ftag before">Annotated · legacy booking details</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log."><img src="assets/wordsynk/legacy-booking-details.webp" alt="Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log." width="1700" height="787" loading="lazy"></button><span class="pin" style="left:22.8%;top:30.0%" aria-hidden="true">1</span><span class="pin" style="left:95.8%;top:57.9%" aria-hidden="true">2</span></div><figcaption><b>1</b> Interpreter, timesheets and history sit behind separate tabs. <b>2</b> Key facts are spread across rows of equal weight.</figcaption></figure><div class="fig-3 hp3"><figure class="fig "><span class="ftag before">01 · Master bookings</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Legacy master bookings list with booking references, created dates and statuses."><img src="assets/wordsynk/legacy-master-bookings.webp" alt="Legacy master bookings list with booking references, created dates and statuses." width="1700" height="760" loading="lazy"></button></div><figcaption>A list of master booking references.</figcaption></figure><figure class="fig "><span class="ftag before">02 · Bookings in a master</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Legacy list of bookings within one master booking."><img src="assets/wordsynk/legacy-bookings-in-master.webp" alt="Legacy list of bookings within one master booking." width="1700" height="534" loading="lazy"></button></div><figcaption>A separate view for related bookings.</figcaption></figure><figure class="fig "><span class="ftag before">03 · Booking details</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log."><img src="assets/wordsynk/legacy-booking-details.webp" alt="Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log." width="1700" height="787" loading="lazy"></button></div><figcaption>More tabs for interpreter, timesheet and history.</figcaption></figure></div><p class="redact">Three levels, three views, and the link between them isn’t visible together.</p><blockquote class="ps"><span class="mono">Problem statement</span>The portal needed to work as one coherent product, not a collection of separate workflows.</blockquote></section><section><p class="case-label">03</p><h2>Understanding the problem</h2><p class="lede">Before designing anything I wanted to know where the platform was creating friction, and why.</p>
+        <h3 class="sub">Discovery</h3>
+        <p class="section-deck">Understanding before designing</p>
+        <p>Before jumping into solutions, discovery focused on understanding where the platform was creating friction and why.</p>
+        <div class="decision-grid dg4 decision-grid--two">
+          <article>
+            <h3>Heuristic Evaluation</h3>
+            <p>Reviewed existing screens against usability principles to identify structural issues such as unclear navigation, weak hierarchy, and missing feedback states.</p>
+          </article>
+          <article>
+            <h3>Feedback Review</h3>
+            <p>Analysed existing user feedback and complaints to identify recurring patterns in what frustrated users most.</p>
+          </article>
+          <article>
+            <h3>Stakeholder Conversations</h3>
+            <p>Worked with Product Owners to understand business constraints, what must not break, and what success should look like for the company.</p>
+          </article>
+          <article>
+            <h3>Backlog Review</h3>
+            <p>Reviewed existing product requests and user stories to understand what pain points had already been captured by other teams.</p>
+          </article>
+        </div>
+      <h3 class="sub">What the audit showed</h3><div class="decision-grid dg4"><article><h3>One booking, many places</h3><p>Related booking information lived in separate lists and tabs, so understanding one booking meant visiting several views.</p></article><article><h3>Status was hard to follow</h3><p>It was hard to see where things stood at each level, from the booking down to each appointment.</p></article><article><h3>Upcoming work took clicks</h3><p>Getting to today’s and upcoming appointments took several clicks.</p></article><article><h3>Pages felt inconsistent</h3><p>Calendar, add user and profile settings each followed their own patterns.</p></article></div><p class="redact">These are observations from my audit of the legacy screens.</p><h3 class="sub">What was causing the fragmentation</h3><p>Years of growth without one design direction. Each level of a booking, the list, the bookings inside it and the booking details, ended up as its own view, and patterns evolved independently across portals.</p><h3 class="sub">Framing the problem</h3><p>The workflows already existed. The redesign meant rethinking how information was organized, how people moved between tasks, and how consistently the product supported them, starting with booking management, the hardest part to understand and act on. That gave me three goals.</p><div class="six-grid g3"><div class="six"><span>01</span><h3>Easier to find</h3><p>Clearer navigation and hierarchy.</p></div><div class="six"><span>02</span><h3>Easier to complete</h3><p>Rethought workflows and better-related information.</p></div><div class="six"><span>03</span><h3>More consistent</h3><p>Reusable patterns and accessibility across the portal.</p></div></div></section><section><p class="case-label">04</p><h2>The service journey</h2><p class="lede">A booking passes through several hands before the work is done. This is how it travels, as the portal shows it.</p><ol class="journey"><li><h4>Request</h4><p>A client creates a booking through a guided form.</p><span class="tp">Create booking</span><em class="st">Draft</em></li><li><h4>Source</h4><p>The booking is sourced to interpreters.</p><span class="tp">Booking page, activity timeline</span><em class="st">Sourcing</em></li><li><h4>Assign</h4><p>An interpreter is assigned and accepts.</p><span class="tp">Interpreter details</span><em class="st">Sourced</em></li><li><h4>Deliver</h4><p>The appointment takes place.</p><span class="tp">Appointments in the booking group</span><em class="st">Active · Completed</em></li><li><h4>Timesheets</h4><p>Timesheets are submitted, then confirmed.</p><span class="tp">Dashboard, timesheets section</span><em class="st">Submit · Confirm</em></li><li><h4>Resolve</h4><p>Anything in dispute gets resolved.</p><span class="tp">Dashboard</span><em class="st">Dispute</em></li></ol><h3 class="sub">Who is involved</h3><div class="decision-grid"><article><h3>Clients</h3><p>Book, track status and find upcoming appointments.</p></article><article><h3>Linguists</h3><p>Accept, manage and complete assignments.</p></article><article><h3>Internal operations</h3><p>Manage bookings, assignments and delivery behind the scenes.</p></article></div><p>Each group has its own portal, and the portals are interconnected. So a booking has to make sense wherever someone meets it.</p><h3 class="sub">What depends on what</h3><div class="decision-grid"><article><h3>A booking holds appointments</h3><p>Master booking, group booking and appointment each carry their own status.</p></article><article><h3>Fulfilment needs an interpreter</h3><p>The portal flags “No interpreter sourced” and “Unfulfilled” until one is in place.</p></article><article><h3>Timesheets follow appointments</h3><p>Timesheets are listed per appointment, for both the supplier and the client.</p></article></div></section><section><p class="case-label">05</p><h2>The design intervention</h2><p class="lede">The fix wasn’t a new look. It was consolidating the journey: one page for one booking, with its relationships and status visible together.</p>
+        <h3 class="sub">Design Leadership</h3>
+        <p>My role extended beyond interface redesign. I worked across discovery, experience design, stakeholder alignment, and design system consistency.</p>
+        <ol class="steps"><li><b>1</b><span><strong>Discovery</strong>Audited the existing experience and identified usability opportunities across key workflows.</span></li><li><b>2</b><span><strong>Experience Design</strong>Owned information architecture, user flows, wireframes, and high-fidelity interfaces for redesigned experiences.</span></li><li><b>3</b><span><strong>Stakeholder Alignment</strong>Presented design rationale, facilitated reviews, and iterated with Product Owners based on business and technical constraints.</span></li><li><b>4</b><span><strong>Design System</strong>Extended existing components while maintaining consistency across the broader WordSynk platform.</span></li></ol><h3 class="sub">The key decision: keep the familiar, clarify the structure</h3><p>Before settling on a direction I explored alternatives, including a larger navigation change. I didn’t take it forward.</p><div class="fig-3 hp3"><figure class="fig "><span class="ftag before">01 · Existing</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log."><img src="assets/wordsynk/legacy-booking-details.webp" alt="Legacy booking details page with tabs across the top: Booking, Interpreter summary, Messages, Timesheets and Event Log." width="1700" height="787" loading="lazy"></button></div><figcaption>Booking context split across tabs.</figcaption></figure><figure class="fig "><span class="ftag alt">02 · Explored, not taken forward</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Exploration of a larger navigation change, shown tilted on a dark background. Not taken forward."><img src="assets/wordsynk/exploration-not-taken.webp" alt="Exploration of a larger navigation change, shown tilted on a dark background. Not taken forward." width="1500" height="1646" loading="lazy"></button></div><figcaption>A larger navigation change.</figcaption></figure><figure class="fig "><span class="ftag after">03 · Developed direction</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Developed design of the booking page with summary, relationship cards and booking overview."><img src="assets/wordsynk/design-booking-top.webp" alt="Developed design of the booking page with summary, relationship cards and booking overview." width="1700" height="915" loading="lazy"></button></div><figcaption>Familiar sidebar. Explicit relationships.</figcaption></figure></div><p><strong>The call:</strong> keep the familiar sidebar and make the relationship between master booking, group booking and appointment explicit on one page. My exploration notes favoured continuity over a bigger navigation change, because people rely on this portal every day.</p><h3 class="sub">How the information architecture changed</h3><p>What used to be three separate views, with the detail split across tabs, is now one page. Interpreter information, messages, the event log and timesheets became sections of the same page.</p><div class="ia"><div class="ia-row"><span class="ftag before">Before</span><div class="ia-flow"><div class="ia-node">Master bookings list</div><span class="ia-arrow" aria-hidden="true">→</span><div class="ia-node">Bookings in a master</div><span class="ia-arrow" aria-hidden="true">→</span><div class="ia-node">Booking details, split across tabs</div></div></div><div class="ia-row after"><span class="ftag after">After</span><div class="ia-page"><div class="ia-head">Summary: identity, status and key facts</div><div class="ia-ladder"><span>Master booking</span><i aria-hidden="true">→</i><span>Group booking</span><i aria-hidden="true">→</i><span>Appointment</span></div><div class="ia-cols"><div>Booking overview</div><div>Interpreter details</div></div><div class="ia-cols"><div>Appointments in the group</div><div>Messages</div></div><div class="ia-cols"><div>Timesheets</div><div>Activity timeline</div></div></div></div></div><h3 class="sub">One page for one booking</h3><figure class="fig wide "><span class="ftag after">After · built portal</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Redesigned booking page: summary header, master, group and appointment cards, booking overview and interpreter details."><img src="assets/wordsynk/built-booking-top.webp" alt="Redesigned booking page: summary header, master, group and appointment cards, booking overview and interpreter details." width="1700" height="826" loading="lazy"></button><span class="pin" style="left:98.6%;top:15.8%" aria-hidden="true">1</span><span class="pin" style="left:44.3%;top:32.1%" aria-hidden="true">2</span><span class="pin" style="left:15.7%;top:50.1%" aria-hidden="true">3</span><span class="pin" style="left:76.0%;top:49.9%" aria-hidden="true">4</span></div><figcaption><b>1</b> Identity, status and key facts at the top. <b>2</b> Master booking, group and appointment shown together, each with its own status. <b>3</b> The booking overview in one place. <b>4</b> Interpreter details beside the booking.</figcaption></figure><figure class="fig wide "><span class="ftag after">After · built portal</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Lower half of the booking page: appointments in the booking group, messages, activity timeline with export, and timesheets."><img src="assets/wordsynk/built-booking-bottom.webp" alt="Lower half of the booking page: appointments in the booking group, messages, activity timeline with export, and timesheets." width="1700" height="826" loading="lazy"></button></div><figcaption>Further down the same page: appointments in the booking group, messages, the activity timeline and timesheets.</figcaption></figure><h3 class="sub">Creating a booking, step by step</h3><p>Booking creation is a guided sequence with a running summary, so people can always see what’s done and what’s still missing.</p><figure class="fig wide "><span class="ftag after">After · built portal</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: New booking form with a six-step progress bar, booking details fields and a summary panel showing completion progress."><img src="assets/wordsynk/built-create-booking.webp" alt="New booking form with a six-step progress bar, booking details fields and a summary panel showing completion progress." width="1700" height="826" loading="lazy"></button></div><figcaption>Six steps, with a booking summary and progress on the right.</figcaption></figure></section><section><p class="case-label">06</p><h2>The wider experience</h2><p class="lede">The redesign wasn’t only the booking page. The same thinking runs through the rest of the client portal, so it behaves like one product: consistent patterns, status visible at every level, familiar navigation, and a base the other portals can build on.</p><h3 class="sub">Finding upcoming work</h3><p>The dashboard leads with upcoming appointments, nearest first, with search, status and date filters. Timesheet and dispute actions sit above the list.</p><figure class="fig wide "><span class="ftag after">After · built portal</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Dashboard with timesheet and dispute actions above a list of upcoming appointments, sorted nearest first, with search and filters."><img src="assets/wordsynk/built-dashboard.webp" alt="Dashboard with timesheet and dispute actions above a list of upcoming appointments, sorted nearest first, with search and filters." width="1700" height="826" loading="lazy"></button></div><figcaption>Dashboard: upcoming appointments first.</figcaption></figure><h3 class="sub">Seeing the month</h3><p>The calendar gives a month or day view, with the selected appointment’s details beside it.</p><figure class="fig wide "><span class="ftag after">After · built portal</span><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Calendar month view with appointments and a details panel for the selected appointment."><img src="assets/wordsynk/built-calendar.webp" alt="Calendar month view with appointments and a details panel for the selected appointment." width="1700" height="826" loading="lazy"></button></div><figcaption>Calendar: schedule and appointment context side by side.</figcaption></figure><h3 class="sub">One system</h3><p>Across all four screens the same shell, status chips, cards and filter bars repeat. That repetition is the design system at work. The shell also includes an accessibility statement, a language switch and light and dark themes. The client portal is one of three interconnected portals, and these patterns are what the customer portal, my current focus, builds on.</p>
+        <h3 class="sub">What Guided Every Decision</h3>
+        <p>Every design decision had to respect the reality of enterprise systems: people depend on these workflows daily, and even small changes can affect operational continuity.</p>
+        <div class="six-grid"><div class="six"><span>01</span><h3>Clarity over cleverness</h3></div><div class="six"><span>02</span><h3>Accessibility first</h3></div><div class="six"><span>03</span><h3>Serve each user type distinctly</h3></div><div class="six"><span>04</span><h3>Do not break what already works</h3></div><div class="six"><span>05</span><h3>Support business continuity</h3></div><div class="six"><span>06</span><h3>Reduce operational friction</h3></div></div>
+      <h3 class="sub">Feedback and iteration</h3><div class="fbwrap"><blockquote class="fbq"><span class="mk">“Add download/export option for event log”</span><small class="mono">— Design review comment</small></blockquote><figure class="fig small"><div class="fig-img"><button class="zoom" type="button" aria-label="Enlarge image: Activity timeline with Export and View History buttons."><img src="assets/wordsynk/built-activity-timeline.webp" alt="Activity timeline with Export and View History buttons." width="349" height="326" loading="lazy"></button></div><figcaption>The built Activity Timeline, with Export.</figcaption></figure></div><p>I resolved this comment in the design, and the built Activity Timeline now carries an Export action. I iterated with product owners, walked engineers through the designs, and presented to stakeholders for sign-off, across three Scrum teams.</p></section><section><p class="case-label">07</p><h2>The outcome and reflection</h2><h3 class="sub">What improved</h3><div class="decision-grid"><article><h3>Clearer booking hierarchy</h3><p>Identity, status and key facts sit at the top of the booking.</p></article><article><h3>Explicit booking relationships</h3><p>Master booking, group and appointment are shown together.</p></article><article><h3>Consistent portal patterns</h3><p>The same shell, chips, cards and filters repeat across pages.</p></article></div><h3 class="sub">Where it stands</h3><p>The redesign is in progress with Product Owners and engineering teams.</p><div class="board"><div class="bc live"><span class="pill">Live</span><h3>Client portal</h3><p>Out in the world and in use.</p></div><div class="bc now"><span class="pill">Current focus</span><h3>Customer portal</h3><p>Where my design work is right now.</p></div><div class="bc next"><span class="pill">Next</span><h3>More platform areas</h3><p>Following as part of the broader modernization effort.</p></div></div><div class="box"><p>Screens are from the built portal. I don’t have usage metrics to share yet, but I’m happy to talk through the process and decisions in an interview.</p></div><div class="out"><span class="mono">Outcome</span><p>The client portal is live, and the customer portal is the current focus of the ongoing platform modernization.</p></div><h3 class="sub">Constraints that remained</h3><ul><li>It’s a live platform people rely on daily, so continuity came first. I kept the familiar navigation and changed the structure underneath.</li><li>The rollout is phased. The client portal is live, and the customer portal and other platform areas follow.</li><li>I don’t have usage metrics yet, so I can show the designs and the built screens, not measured impact.</li></ul><h3 class="sub">What I’d investigate next</h3><ul><li>How people actually move through the one-page booking, and where they still hesitate.</li><li>Usability testing of the page with each user group, not only clients.</li><li>Whether the same patterns hold as they carry into the customer portal.</li></ul>
+        <h3 class="sub">Reflection</h3>
+        <p>Designing for enterprise is not about making interfaces simpler for the sake of simplicity.</p>
+        <p>It is about making complexity manageable for people whose work depends on making the right decision quickly.</p>
+        <p>Working on WordSynk reinforced that successful enterprise products balance usability, operational constraints, accessibility, and business continuity, not by removing complexity, but by organizing it.</p>
+      </section><p class="qt mk">“Not by removing complexity, but by organizing it.”<br><small class="mono">— My one takeaway</small></p>
+
+      <nav class="case-nav case-nav--single" aria-label="Project navigation">
+        <a class="case-nav__item case-nav__item--next" href="#path2study">
+          <span>Next</span>
+          <strong>Path2Study <span aria-hidden="true">&rarr;</span></strong>
+        </a>
+      </nav>
+    </article>
+  </article>
+    <article class="view" id="v-path2study" hidden>
+    <header class="article-hero case-hero">
+      <a class="back-link" href="#work">&larr; Back to Workspaces</a>
+      <div class="case-title-block">
+        <div class="band c2"><span class="mono">Workspace &middot; 02 &middot; 2024</span><h1 tabindex="-1">Path2Study</h1><p>USA Education Funding Platform</p><div class="bn" aria-hidden="true">02</div></div></div>
+      <dl class="case-meta" aria-label="Project metadata">
+        <div>
+          <dt>Role</dt>
+          <dd>UI/UX Designer</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>2024</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Web Application + Admin Portal</dd>
+        </div>
+        <div class="is-success">
+          <dt>Status</dt>
+          <dd>Delivered</dd>
+        </div>
+      </dl>
+      <p class="case-intro">Designing a USA-focused education funding platform that helps students discover scholarships, explore education loan options, and receive guidance while enabling internal teams to manage scholarships, banking partners, and platform operations.</p>
+    </header>
+
+    <article class="article-body case-study">
+      <section>
+        <p class="case-label">01</p>
+        <h2>The Opportunity</h2>
+        <p>Students planning to study in the USA often struggle to navigate fragmented scholarship and education loan information spread across multiple websites, banks, and institutions.</p>
+        <p>Path2Study aimed to become a single destination where prospective students could discover USA scholarships, compare education financing options, and receive personalized guidance.</p>
+        <p>The platform also included an internal admin portal so the business team could manage scholarships, banks, universities, banners, and operational content.</p>
+      </section>
+
+      <section>
+        <p class="case-label">02</p>
+        <h2>The Challenge</h2>
+        <p>Students had to compare scholarships across multiple sources while also researching loan providers separately.</p>
+        <p>The lack of centralized information increased decision fatigue and reduced confidence during one of the most important decisions in their education journey.</p>
+        <p>The challenge was to create a platform that made USA education funding easier to discover, understand, and act on.</p>
+      </section>
+
+      <section>
+        <p class="case-label">03</p>
+        <h2>Product Strategy</h2>
+        <p>Rather than positioning Path2Study as another scholarship directory, the platform was designed as a decision-support system.</p>
+        <p>The experience combined discovery, personalization, funding information, and guidance within a single product journey.</p>
+        <div class="chip-grid chip-grid--role" aria-label="Strategic focus areas">
+          <span>USA-focused scholarship discovery</span>
+          <span>Education loan information</span>
+          <span>Student profile creation</span>
+          <span>Personalized scholarship recommendations</span>
+          <span>Application tracking</span>
+          <span>1:1 guidance booking</span>
+          <span>Internal content management</span>
+          <span>Operations management</span>
+        </div>
+      </section>
+
+      <section>
+        <p class="case-label">04</p>
+        <h2>What I Led</h2>
+        <p>I led the design side of the project across the student-facing experience and the internal admin portal.</p>
+        <div class="chip-grid chip-grid--role" aria-label="Ownership areas">
+          <span>Information Architecture</span>
+          <span>Website Experience</span>
+          <span>Student Profile Flows</span>
+          <span>Scholarship Discovery</span>
+          <span>Loan Discovery</span>
+          <span>Admin Dashboard</span>
+          <span>Stakeholder Discussions</span>
+          <span>Engineering Collaboration</span>
+          <span>Design Reviews</span>
+          <span>Developer Handoff</span>
+        </div>
+      </section>
+
+      <section>
+        <p class="case-label">05</p>
+        <h2>Product Experience</h2>
+        <p>The product experience was designed across two connected sides: the student-facing platform and the internal administrative portal.</p>
+        <div class="decision-grid">
+          <article>
+            <h3>Student Platform</h3>
+            <p>Scholarship discovery, loan exploration, personalized recommendations, application tracking, profile management, and 1:1 booking support.</p>
+          </article>
+          <article>
+            <h3>Admin Portal</h3>
+            <p>Scholarship management, university management, bank and loan partner management, banner content management, user management, and session availability management.</p>
+          </article>
+          <article>
+            <h3>Connected Journey</h3>
+            <p>The student-facing product and admin portal were designed as connected parts of one operating system, not separate one-off surfaces.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <p class="case-label">06</p>
+        <h2>Visual Evidence</h2>
+        <p>Available visuals are used here to show Path2Study as a complete product experience, not just a set of isolated screens.</p>
+
+        <figure class="evidence-block">
+          <img loading="lazy" src="assets/path2study-screens.png" alt="Path2Study website and profile screen montage">
+          <figcaption>
+            <span>Student-facing website</span>
+            <p>Homepage, About page, and Profile page views showing the public product experience and student account surface.</p>
+          </figcaption>
+        </figure>
+
+        <div class="visual-evidence-grid">
+          <figure class="evidence-block">
+            <img loading="lazy" src="assets/path2study-user-flow.png" alt="Path2Study user flow artifact">
+            <figcaption>
+              <span>User flow</span>
+              <p>A flow artifact mapping how students move through loan exploration, scholarship discovery, application tracking, and completion states.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="evidence-block">
+            <img loading="lazy" src="assets/path2study-prioritization.png" alt="Path2Study prioritization graph">
+            <figcaption>
+              <span>Prioritization graph</span>
+              <p>A prioritization artifact used to reason through what mattered most for early platform delivery.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="evidence-block">
+            <img loading="lazy" src="assets/path2study-kano.png" alt="Path2Study Kano model">
+            <figcaption>
+              <span>Kano model</span>
+              <p>A product strategy artifact used to separate basic expectations, performance features, and delight opportunities.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="evidence-block">
+            <img loading="lazy" src="assets/path2study-swot.png" alt="Path2Study SWOT analysis">
+            <figcaption>
+              <span>SWOT analysis</span>
+              <p>A strategy artifact used to understand strengths, weaknesses, opportunities, and risks around the product direction.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <p class="case-label">07</p>
+        <h2>Leading Beyond Design</h2>
+        <p>Path2Study was my first opportunity to lead a product initiative beyond interface design.</p>
+        <p>Working closely with business analysts, engineers, and stakeholders taught me how product decisions evolve through discussion, negotiation, and technical constraints, not just visual exploration.</p>
+        <p>The project strengthened my ability to advocate for users while balancing business priorities, client requirements, and delivery realities.</p>
+      </section>
+
+      <section><div class="out"><span class="mono">Outcome</span><p>One product now covers USA scholarship search, education loan exploration, application workflows, and internal platform management.</p></div></section>
+<section>
+        <p class="case-label">08</p>
+        <h2>Reflection</h2>
+        <p>This project taught me that product design is not only about creating polished interfaces.</p>
+        <p>It is also about structuring decisions, coordinating with teams, and helping a product move from idea to delivery despite changing requirements.</p>
+        <p>Path2Study shaped how I think about design ownership, stakeholder communication, and building products that support both users and the teams operating behind the scenes.</p>
+      </section><p class="qt mk">“Product design is not only about creating polished interfaces.”<br><small class="mono">— My one takeaway</small></p>
+
+      <nav class="case-nav" aria-label="Project navigation">
+        <a class="case-nav__item case-nav__item--previous" href="#wordsynk">
+          <span>Previous</span>
+          <strong><span aria-hidden="true">&larr;</span> WordSynk</strong>
+        </a>
+        <a class="case-nav__item case-nav__item--next" href="#factseal">
+          <span>Next</span>
+          <strong>FactSeal <span aria-hidden="true">&rarr;</span></strong>
+        </a>
+      </nav>
+    </article>
+  </article>
+<article class="view" id="v-factseal" hidden>
+    <header class="article-hero case-hero">
+      <a class="back-link" href="#work">&larr; Back to Workspaces</a>
+      <div class="case-title-block">
+        <div class="band c3"><span class="mono">Workspace &middot; 03 &middot; 2022</span><h1 tabindex="-1">FactSeal</h1><p>Background Verification Platform</p><div class="bn" aria-hidden="true">03</div></div></div>
+      <dl class="case-meta" aria-label="Project metadata">
+        <div>
+          <dt>Role</dt>
+          <dd>Associate UI/UX Designer</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>2022</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Mobile App + Internal Web Portal</dd>
+        </div>
+        <div class="is-success">
+          <dt>Status</dt>
+          <dd>Completed</dd>
+        </div>
+      </dl>
+      <p class="case-intro">FactSeal began as a lightweight app focused mainly on location verification. The redesign expanded it into a complete background screening experience for companies, candidates, and individuals who needed a structured way to verify identity, education, employment, references, documents, consent, and location.</p>
+    </header>
+
+    <article class="article-body case-study">
+      <section>
+        <p class="case-label">01</p>
+        <h2>Context</h2>
+        <p>FactSeal supports background verification during hiring. Companies can initiate checks for candidates, candidates can submit required information and documents, and individuals can also use the app for personal verification needs.</p>
+        <p>The product existed before the redesign, but its functionality was limited. It primarily handled current location verification. The redesign expanded both the product scope and the user experience.</p>
+      </section>
+
+      <section>
+        <p class="case-label">02</p>
+        <h2>Problem</h2>
+        <p>The existing app solved only one part of the verification journey.</p>
+        <p>Background screening involves multiple sensitive steps: identity, education, employment history, certificates, references, consent, document upload, and location verification. Without a clear end-to-end flow, users could easily feel lost, unsure, or overwhelmed.</p>
+      </section>
+
+      <section>
+        <p class="case-label">03</p>
+        <h2>My Role</h2>
+        <p>I redesigned the complete product experience.</p>
+        <div class="chip-grid chip-grid--role" aria-label="Project responsibilities">
+          <span>Mobile App</span>
+          <span>Internal Web Portal</span>
+          <span>User Flows</span>
+          <span>Information Architecture</span>
+          <span>UI Design</span>
+          <span>Logo Design</span>
+          <span>App Store Assets</span>
+          <span>Play Store Assets</span>
+        </div>
+      </section>
+
+      <section>
+        <p class="case-label">04</p>
+        <h2>Application Flow</h2>
+        <ol class="process-flow" aria-label="Application flow">
+          <li><span>01</span>Onboarding</li>
+          <li><span>02</span>Identity Verification</li>
+          <li><span>03</span>Consent Authorization</li>
+          <li><span>04</span>Form Completion</li>
+          <li><span>05</span>Document Upload</li>
+          <li><span>06</span>Verification Status</li>
+        </ol>
+        <p>The flow was designed to make a complex verification process feel guided, predictable, and easier to complete.</p>
+      </section>
+
+      <section>
+        <p class="case-label">05</p>
+        <h2>Design Decisions</h2>
+        <ol class="steps"><li><b>1</b><span><strong>Guided Verification Flow</strong>Instead of exposing users to the entire verification system at once, the experience guides them step by step through the required checks.</span></li><li><b>2</b><span><strong>Clear Verification States</strong>Each stage communicates what has been completed, what requires attention, and what the user needs to do next.</span></li><li><b>3</b><span><strong>Sensitive Data, Clear Interaction</strong>Because verification involves personal and professional information, the interface needed to feel structured, transparent, and reliable.</span></li></ol></section>
+
+      <section>
+        <p class="case-label">06</p>
+        <h2>Redesigned Experience</h2>
+        <p>The redesigned product included onboarding, OTP verification, consent authorization, identity checks, academic and employment verification flows, location confirmation, document upload, profile screens, and completion states.</p>
+        <ul class="case-notes">
+          <li>The internal web portal was redesigned to help teams manage and review verification activity connected to the candidate-facing app.</li>
+          <li>Product screenshots were designed for App Store and Play Store listings across mobile and tablet formats.</li>
+        </ul>
+        <figure class="evidence-block">
+          <img loading="lazy" src="assets/factseal-screens.png" alt="FactSeal redesigned product screens" onerror="this.closest('.evidence-block').classList.add('is-missing'); this.remove();">
+          <figcaption>
+            <span>Product screens</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section><div class="out"><span class="mono">Outcome</span><p>The product became a complete verification platform covering identity, education, employment, references, documents, consent, and location checks.</p></div></section>
+<section>
+        <p class="case-label">07</p>
+        <h2>Looking Back</h2>
+        <p>This project taught me that enterprise product design is not just about adding more functionality. It is about organizing complex workflows into experiences that feel predictable, transparent, and easy to complete.</p>
+      </section><p class="qt mk">“It is about organizing complex workflows into experiences that feel predictable, transparent, and easy to complete.”<br><small class="mono">— My one takeaway</small></p>
+
+      <nav class="case-nav" aria-label="Project navigation">
+        <a class="case-nav__item case-nav__item--previous" href="#path2study">
+          <span>Previous</span>
+          <strong><span aria-hidden="true">&larr;</span> Path2Study</strong>
+        </a>
+        <a class="case-nav__item case-nav__item--next" href="#wordsynk">
+          <span>Next</span>
+          <strong>WordSynk <span aria-hidden="true">&rarr;</span></strong>
+        </a>
+      </nav>
+    </article>
+  </article>
+<article class="view" id="v-rethink" hidden>
+<a class="back" href="#personal">Back to home</a><br>
+<span class="tag">Personal project · my own idea</span>
+<h1 tabindex="-1">Rethink</h1>
+<p class="meta">Attention management, not task management · Concept</p>
+<h2>The idea</h2>
+<p>The problem isn’t that you have too much to do. It’s that too many things are asking for your attention at once. Most tools ask what you have to do. Rethink first asks what each thought actually is: an action, a decision, a reminder, or something you’re waiting on.</p>
+<h2 style="margin-top:28px">How it works: four movements, one quiet loop</h2>
+<ol class="steps"><li><b>1</b><span><strong>Dump</strong>Get everything out of your head. No formatting, no folders, no structure needed.</span></li><li><b>2</b><span><strong>Understand</strong>Not everything in your head is a task. Rethink works out what each thought is.</span></li><li><b>3</b><span><strong>Prioritize</strong>Decide what deserves your attention. The suggestions are yours to change.</span></li><li><b>4</b><span><strong>Resurface</strong>Forget without losing. Things that don’t matter now leave the active space and return when they’re relevant.</span></li></ol>
+<h2 style="margin-top:28px">Where it stands</h2>
+<ul><li>Checked the idea against Indian market data and the competitive landscape.</li><li>Confirmed nine features across phases, with a smaller Phase 1 set and later v2 features.</li><li>Built a website that explains the idea, with a small interactive demo of the first step. It is a concept, not a launched product.</li></ul>
+<div class="pager"><a class="btn p" href="https://wem5dn-owq4othgh-arcadawebapps2.vercel.app" target="_blank" rel="noopener noreferrer">Try Rethink ↗</a><a class="btn" href="mailto:ayushiiatwork@gmail.com?subject=Rethink%20walkthrough">Ask for a walkthrough</a><a class="btn" href="#personal">Back to home</a></div>
+</article><article class="view" id="v-writing" hidden>
+<a class="back" href="#contact">Back to home</a>
+<h1 tabindex="-1">Writing beyond the interface.</h1>
+<p class="lead">Observations, product notes, and unfinished thoughts about systems, people, behaviour, and the small decisions that shape how an experience feels. Two forms: design notes and verses.</p>
+<h2 id="design-notes">Design notes</h2>
+<p class="meta">Six articles. Each one opens on Medium in a new tab.</p>
+<ul class="arts"><li><a href="https://medium.com/@ayushii/what-happens-when-a-system-stops-serving-the-people-it-was-built-for-35e08198ae9b?sharedUserId=ayushii" target="_blank" rel="noopener">What Happens When a System Stops Serving the People It Was Built For?<small>Jul 25, 2026 · Read on Medium (opens in a new tab)</small></a></li><li><a href="https://ayushii.medium.com/windows-11-a-straightforward-product-teardown-f2e4878ab312" target="_blank" rel="noopener">Windows 11: A Straightforward Product Teardown<small>Nov 24, 2024 · Read on Medium (opens in a new tab)</small></a></li><li><a href="https://ayushii.medium.com/swot-analysis-with-a-real-time-example-jobaaj-learning-2a65ef13a596" target="_blank" rel="noopener">SWOT Analysis with a Real Time Example—JobAaj Learning!<small>Jun 2, 2024 · Read on Medium (opens in a new tab)</small></a></li><li><a href="https://medium.com/design-bootcamp/my-take-on-chatgpt-a-virtual-buddy-98607fa48a1e" target="_blank" rel="noopener">My Take On ChatGPT- A Virtual Buddy!<small>Aug 28, 2023 · Read on Medium (opens in a new tab)</small></a></li><li><a href="https://ayushii.medium.com/what-changed-over-a-year-from-computer-science-to-ux-design-f40200136dd5" target="_blank" rel="noopener">What changed over a year—from Computer Science to UX Design!<small>Aug 13, 2023 · Read on Medium (opens in a new tab)</small></a></li><li><a href="https://ayushii.medium.com/the-art-of-storytelling-in-ux-creating-narratives-that-resonates-7e099532fb5" target="_blank" rel="noopener">The Art of Storytelling in UX: Creating Narratives that Resonate<small>Jul 23, 2023 · Read on Medium (opens in a new tab)</small></a></li></ul>
+<h2 id="verses" style="margin-top:44px">Verses</h2>
+<p class="meta">Four poems. Open one when you have a moment.</p>
+<ul class="poemlist" id="poemList"></ul>
+</article><article class="view" id="v-poem" hidden>
+<a class="back" href="#writing">Back to writing</a>
+<h1 tabindex="-1" id="poemTitle"></h1>
+<div class="poem-body" id="poemBody"></div>
+<div class="pager"><a class="btn" id="poemPrev" href="#">Previous poem</a><a class="btn p" id="poemNext" href="#">Next poem</a></div>
+</article><article class="view" id="v-teardown-windows11" hidden><a class="back-link" href="#teardowns">&larr; Back to teardowns</a><p class="kicker">Product teardown</p><h1 tabindex="-1">Windows 11</h1><div class="article-body"><section><h2>Observation</h2><p>Windows 11 carries decades of user familiarity, but familiar systems can still create friction when old interaction patterns and newer behaviours sit side by side.</p></section><section><h2>Insight</h2><p>Users do not resist change itself. They resist losing predictability. When navigation, settings, and task entry points shift without enough contextual support, even small changes can feel heavier than they are.</p></section><section><h2>Opportunity</h2><p>Improve feature discovery through contextual entry points, clearer system feedback, and progressive guidance that respects existing user habits instead of forcing users to relearn familiar workflows.</p></section></div><div class="pager"><a class="btn p" href="https://drive.google.com/file/d/1tIHihHxlXgY_8Tzstn_UuutYuvA_2rXF/view" target="_blank" rel="noopener">Open the deck</a></div></article><article class="view" id="v-teardown-irctc" hidden><a class="back-link" href="#teardowns">&larr; Back to teardowns</a><p class="kicker">Product teardown</p><h1 tabindex="-1">IRCTC</h1><div class="article-body"><section><h2>Observation</h2><p>The product serves a high-pressure need, but users must decode availability, waitlist logic, timing, and payment risk while moving quickly.</p></section><section><h2>Insight</h2><p>When the stakes are practical and immediate, design has to make system truth visible. Ambiguity damages trust faster than visual roughness.</p></section><section><h2>Opportunity</h2><p>Use clearer sequencing, stronger status language, and visible recovery routes so people know where they are and what can still be done.</p></section></div><div class="pager"><a target="_blank" rel="noopener noreferrer" class="btn p" href="https://drive.google.com/file/d/1ArP2CaiscUN-wuhrUqIr43IJRq8ZQo8D/view">Open the deck</a></div></article><article class="view" id="v-teardown-gpay" hidden><a class="back-link" href="#teardowns">&larr; Back to teardowns</a><p class="kicker">Product teardown</p><h1 tabindex="-1">Google Pay</h1><div class="article-body"><section><h2>Observation</h2><p>The payment flow is simple, but the surrounding experience includes offers, rewards, finance prompts, and commerce features competing for attention.</p></section><section><h2>Insight</h2><p>In money movement, focus is a trust signal. People should never wonder whether the product's priorities are aligned with their task.</p></section><section><h2>Opportunity</h2><p>Keep the primary payment path visually and structurally protected, then introduce secondary actions only when they are contextual and easy to dismiss.</p></section></div><div class="pager"><a target="_blank" rel="noopener noreferrer" class="btn p" href="https://www.behance.net/gallery/185330705/Google-Pay-Product-Case-Study">View the case study on Behance</a></div></article>
+</main>
+<footer><div class="wrap"><div class="ft"><div><h3><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 1.5l2.6 8 8 2.5-8 2.5-2.6 8-2.6-8-8-2.5 8-2.5z" fill="#C8FF3D"/></svg>Ayushi — open to product design roles.</h3><p>Designing clarity for complex products. Open to hybrid and remote roles at teams that care about craft.</p></div>
+<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start"><a href="#work">Work</a><a href="#rethink">Rethink</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div></div>
+<div class="big" aria-hidden="true">AYUSHI</div>
+<div class="fb"><span>© 2026 Ayushi · Delhi, India</span><span>Designed between meetings and too many tabs</span></div></div></footer>
+<a class="up" href="#top" aria-label="Back to top">↑</a>
+<script src="script.js?v=6"></script>
+<script>
+(function(){var b=document.getElementById('mbtn'),m=document.getElementById('mmenu');if(!b||!m)return;
+function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('nav'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+window.addEventListener('hashchange',function(){set(false)});
+window.addEventListener('resize',function(){if(innerWidth>820)set(false)});})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview" hidden><button class="lb-x" id="lbx" type="button" aria-label="Close image">×</button><img id="lbi" alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=document.getElementById('lbi'),x=document.getElementById('lbx'),last;
+function open(b){var s=b.querySelector('img');last=b;im.src=s.currentSrc||s.src;im.alt=s.alt;lb.hidden=false;lb.scrollTop=0;lb.scrollLeft=0;document.body.style.overflow='hidden';x.focus()}
+function close(){lb.hidden=true;im.removeAttribute('src');document.body.style.overflow='';if(last)last.focus()}
+document.addEventListener('click',function(e){var b=e.target.closest('.zoom');if(b){open(b);return}if(!lb.hidden&&(e.target===lb||e.target===x))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+window.addEventListener('hashchange',function(){if(!lb.hidden)close()});})();
+</script>
+</body>
+</html>
